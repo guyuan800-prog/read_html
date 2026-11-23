@@ -52,6 +52,14 @@ input[type=range]{flex:1;accent-color:var(--acc)}
 .sw{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid var(--line)}
 .sw.on{border-color:var(--acc)}
 input[type=file]{display:none}
+#panel{max-height:58vh;overflow-y:auto}
+.row{flex-wrap:wrap}
+.row select{flex:1;min-width:120px;font:inherit;color:var(--uifg);background:var(--ui2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.row input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}
+.cs{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid var(--line)}.cs.on{border-color:var(--acc)}
+.tg.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tb.on{background:var(--hov)}#tbB,#tbI{cursor:pointer}
+#reader.ind p{text-indent:2em}#reader.jus p{text-align:justify}
 #fsv{width:34px;text-align:center}
 /* 底部状态栏 */
 #status{bottom:0;display:flex;align-items:center;height:calc(30px + env(safe-area-inset-bottom,0px));padding:0 0 env(safe-area-inset-bottom,0px);background:var(--ui2);border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
@@ -76,7 +84,7 @@ input[type=file]{display:none}
 <div class="tools">
 <span class="tb dd">H1</span>
 <span class="tb dd"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".6" fill="currentColor"/><circle cx="2.6" cy="8" r=".6" fill="currentColor"/><circle cx="2.6" cy="12" r=".6" fill="currentColor"/></svg></span>
-<span class="tb"><strong>B</strong></span><span class="tb"><em>I</em></span><span class="tb"><s>S</s></span>
+<span class="tb" id="tbB" title="加粗"><strong>B</strong></span><span class="tb" id="tbI" title="斜体"><em>I</em></span><span class="tb"><s>S</s></span>
 <span class="tb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1"/></svg></span>
 <span class="tb dd"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 7h12M6.5 3v10M10.5 3v10"/></svg></span>
 <span class="tb"><u style="text-decoration:underline wavy">A</u></span>
@@ -89,6 +97,13 @@ input[type=file]{display:none}
 <main id="reader"><div class="tip">点击右上角「导入」<br>选择 .txt、.doc、.docx 或 .html 文件开始阅读<br>点击屏幕空白处可隐藏 / 显示菜单</div></main>
 <section id="panel" class="ui">
 <div class="row"><span>字号</span><button id="m">A−</button><input id="fs" type="range" min="14" max="40" step="1"><button id="p">A+</button><span id="fsv"></span></div>
+<div class="row"><span>字体</span><select id="ff"></select><label class="btn" for="tf">上传字体</label><button id="fdel" style="display:none">删除</button></div>
+<div class="row"><span>格式</span><button class="tg" id="fb"><b>B</b> 加粗</button><button class="tg" id="fi"><i>I</i> 斜体</button><button class="tg" id="fu"><u>U</u> 下划线</button><button class="tg" id="fin">首行缩进</button><button class="tg" id="fj">两端对齐</button></div>
+<div class="row"><span>行距</span><input id="lh" type="range" min="1.2" max="2.6" step="0.05"><span id="lhv" style="width:40px"></span></div>
+<div class="row"><span>字距</span><input id="ls" type="range" min="0" max="0.3" step="0.02"><span id="lsv" style="width:40px"></span></div>
+<div class="row"><span>文字色</span>
+<button class="cs" data-c="#1b1b1b" style="background:#1b1b1b"></button><button class="cs" data-c="#5f5f5f" style="background:#5f5f5f"></button><button class="cs" data-c="#8b4513" style="background:#8b4513"></button><button class="cs" data-c="#0b5394" style="background:#0b5394"></button><button class="cs" data-c="#274e13" style="background:#274e13"></button><button class="cs" data-c="#990000" style="background:#990000"></button><button class="cs" data-c="#c9c9c9" style="background:#c9c9c9"></button><button class="cs" data-c="#ffffff" style="background:#ffffff"></button>
+<input type="color" id="cc" value="#1b1b1b" title="自定义颜色"><button id="cr">默认</button></div>
 <div class="row"><span>背景</span>
 <button class="sw" data-t="light" style="background:#ffffff" title="白色"></button>
 <button class="sw" data-t="sepia" style="background:#f3e8cf" title="米黄"></button>
@@ -100,6 +115,7 @@ input[type=file]{display:none}
 <footer id="status" class="ui"><span id="st-pos">行 1，列 1</span><span id="st-cnt">0 个字符</span><span class="sp"></span><span class="w">纯文本</span><span id="st-zoom">100%</span><span class="w">Windows (CRLF)</span><span>UTF-8</span></footer>
 <input type="file" id="f" accept=".txt,.doc,.docx,.html,.htm,text/plain,text/html">
 <input type="file" id="img" accept="image/*">
+<input type="file" id="tf" accept=".ttf,.otf,.woff,.woff2,font/*">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),root=document.documentElement,R=$('reader');
@@ -184,6 +200,42 @@ $('f').onchange=async e=>{const file=e.target.files[0];if(!file)return;const nam
 R.onclick=()=>root.classList.toggle('hide');
 addEventListener('scroll',()=>requestAnimationFrame(stat));
 let tm;addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const h=document.body.scrollHeight-innerHeight;if(h>0)S.set('pos',scrollY/h)},300)});
+// ===== 字体 / 格式 / 颜色 =====
+const F={fonts:[],faces:{},b:S.get('fb')==='1',i:S.get('fi')==='1',u:S.get('fu')==='1',ind:S.get('fin')==='1',j:S.get('fj')==='1'};
+const FP=[['默认字体',''],['宋体 / 衬线','"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun","STSong",serif'],['楷体','"KaiTi","Kaiti SC","STKaiti","BiauKai",serif'],['仿宋','"FangSong","STFangsong","FangSong_GB2312",serif'],['黑体','"Heiti SC","SimHei","Microsoft YaHei",sans-serif'],['圆体','"Yuanti SC","YouYuan","Hiragino Maru Gothic ProN",sans-serif'],['等宽','"Cascadia Mono",Consolas,"Courier New",monospace']];
+const DEF=getComputedStyle(document.body).fontFamily;
+const DB={db:null,
+ open(){return new Promise(r=>{try{const q=indexedDB.open('reader-fonts',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>{DB.db=q.result;r(true)};q.onerror=()=>r(false)}catch(e){r(false)}})},
+ run(m,fn){return new Promise(r=>{if(!DB.db)return r(m==='readonly'?[]:false);try{const q=fn(DB.db.transaction('f',m).objectStore('f'));q.onsuccess=()=>r(m==='readonly'?(q.result||[]):true);q.onerror=()=>r(m==='readonly'?[]:false)}catch(e){r(m==='readonly'?[]:false)}})},
+ all(){return DB.run('readonly',s=>s.getAll())},put(o){return DB.run('readwrite',s=>s.put(o))},del(id){return DB.run('readwrite',s=>s.delete(id))}};
+async function addFont(o){const ff=new FontFace('UF'+o.id,o.buf);await ff.load();document.fonts.add(ff);F.faces[o.id]=ff}
+function fillSel(){const s=$('ff');s.innerHTML='';FP.forEach((p,i)=>s.add(new Option(p[0],'p'+i)));F.fonts.forEach(o=>s.add(new Option('📁 '+o.name,'u'+o.id)))}
+function applyFont(v){v=v||'p0';let st='';
+ if(v[0]==='p'){const p=FP[+v.slice(1)];if(p)st=p[1];else v='p0'}
+ else{const o=F.fonts.find(x=>'u'+x.id===v);if(o&&F.faces[o.id])st='"UF'+o.id+'"';else v='p0'}
+ R.style.fontFamily=st?st+','+DEF:'';$('ff').value=v;$('fdel').style.display=v[0]==='u'?'':'none';S.set('ff',v);stat()}
+$('ff').onchange=e=>applyFont(e.target.value);
+$('tf').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{const buf=await file.arrayBuffer(),o={id:Date.now(),name:file.name.replace(/\.[^.]+$/,''),buf};
+  await addFont(o);const ok=await DB.put(o);F.fonts.push(o);fillSel();applyFont('u'+o.id);
+  if(!ok)alert('字体已应用，但浏览器无法保存它，刷新后需要重新上传')}
+ catch(err){alert('字体加载失败，请确认是有效的 ttf / otf / woff / woff2 字体文件')}};
+$('fdel').onclick=async()=>{const v=$('ff').value;if(v[0]!=='u')return;const o=F.fonts.find(x=>'u'+x.id===v);if(!o||!confirm('删除字体「'+o.name+'」？'))return;
+ await DB.del(o.id);try{document.fonts.delete(F.faces[o.id])}catch(e){}delete F.faces[o.id];F.fonts=F.fonts.filter(x=>x!==o);fillSel();applyFont('p0')};
+function applyFmt(){R.style.fontWeight=F.b?'700':'';R.style.fontStyle=F.i?'italic':'';R.style.textDecoration=F.u?'underline':'';
+ R.classList.toggle('ind',F.ind);R.classList.toggle('jus',F.j);
+ [['fb','b'],['fi','i'],['fu','u'],['fin','ind'],['fj','j']].forEach(([id,k])=>{$(id).classList.toggle('on',F[k]);S.set(id,F[k]?'1':'0')});
+ $('tbB').classList.toggle('on',F.b);$('tbI').classList.toggle('on',F.i);stat()}
+[['fb','b'],['fi','i'],['fu','u'],['fin','ind'],['fj','j']].forEach(([id,k])=>$(id).onclick=()=>{F[k]=!F[k];applyFmt()});
+$('tbB').onclick=()=>{F.b=!F.b;applyFmt()};$('tbI').onclick=()=>{F.i=!F.i;applyFmt()};
+function setLh(v){R.style.lineHeight=v;$('lh').value=v;$('lhv').textContent=(+v).toFixed(2);S.set('lh',v);stat()}
+function setLs(v){R.style.letterSpacing=v+'em';$('ls').value=v;$('lsv').textContent=(+v).toFixed(2);S.set('ls',v);stat()}
+$('lh').oninput=e=>setLh(+e.target.value);$('ls').oninput=e=>setLs(+e.target.value);
+function setColor(c){R.style.color=c||'';document.querySelectorAll('.cs').forEach(b=>b.classList.toggle('on',!!c&&b.dataset.c===c));if(c&&/^#[0-9a-f]{6}$/i.test(c))$('cc').value=c;S.set('fc',c||'')}
+document.querySelectorAll('.cs').forEach(b=>b.onclick=()=>setColor(b.dataset.c));
+$('cc').oninput=e=>setColor(e.target.value);$('cr').onclick=()=>setColor('');
+fillSel();applyFont(S.get('ff'));applyFmt();setLh(+S.get('lh')||1.65);setLs(+S.get('ls')||0);setColor(S.get('fc')||'');
+(async()=>{if(!(await DB.open()))return;F.fonts=await DB.all();for(const o of F.fonts){try{await addFont(o)}catch(e){}}fillSel();applyFont(S.get('ff'))})();
 // restore
 const bg=S.get('bg');if(bg)setBg(bg);setMask(+S.get('mask')||0);
 const t=S.get('text');if(t){render(t,S.get('name'));requestAnimationFrame(()=>{const p=+S.get('pos');if(p)scrollTo(0,p*(document.body.scrollHeight-innerHeight))});root.classList.add('hide')}
